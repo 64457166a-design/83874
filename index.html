@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡CONTESTAME SARAAA!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000;
+            /* Fondo tipo TikTok */
+            background: radial-gradient(circle, #2d0b3a 0%, #000000 100%);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .cat-box {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ff0050;
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.3);
+            overflow: hidden;
+        }
+
+        .cat-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 10px 0;
+            text-shadow: 2px 2px #ff0050, -2px -2px #00f2ea;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 150px; /* Espacio para que el SI crezca */
+        }
+
+        #yes-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+        }
+
+        #no-btn {
+            background: #ff0050;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            position: fixed; /* Fixed para que no afecte el layout al moverse */
+            transition: all 0.15s ease-out;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Estilo para el éxito */
+        #success-msg {
+            animation: celebrate 0.5s infinite alternate;
+        }
+
+        @keyframes celebrate {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="container">
+        <div class="cat-box">
+            <img id="gif-display" src="https://media.tenor.com/On7tT9C_hPUAAAAM/sad-cat-crying-cat.gif" alt="Gato Tiktok">
+        </div>
+        <h1 id="texto-principal">Contestame, Saraaa!!</h1>
+        
+        <div class="btns">
+            <button id="yes-btn">SÍ</button>
+            <button id="no-btn">NO</button>
+        </div>
+    </div>
+
+    <div id="success-card" class="container hidden">
+        <div class="cat-box">
+            <img src="https://media.tenor.com/X5vN17G6v3AAAAAM/cat-vibe.gif" alt="Gato Feliz">
+        </div>
+        <h1 id="success-msg">¡Siiiiuuuuu!! xd</h1>
+        <p style="font-size: 1.2rem;">Sabía que ibas a decir si😝😝😝</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainCard = document.getElementById('main-card');
+        const successCard = document.getElementById('success-card');
+        const gifDisplay = document.getElementById('gif-display');
+        const textoPrincipal = document.getElementById('texto-principal');
+
+        let scaleYes = 1;
+        let attempt = 0;
+
+        const gifs = [
+            "https://media.tenor.com/On7tT9C_hPUAAAAM/sad-cat-crying-cat.gif",
+            "https://media.tenor.com/Y2vX7Z7Y_Y8AAAAM/cat-stare.gif",
+            "https://media.tenor.com/S86xX6X9X88AAAAM/cat-meme.gif",
+            "https://media.tenor.com/mU_K_tU7h64AAAAM/puss-in-boots-shrek.gif"
+        ];
+
+        const frases = [
+            "¿En serio, Sara?",
+            "¡No me ignores!",
+            "Ese botón no funciona jaja",
+            "¡Casi me das!",
+            "Voy a llorar...",
+            "Me rindo si dices que no una vez más (mentira)"
+        ];
+
+        function moverBotonNo() {
+            // Lógica para que no se salga de la pantalla
+            const padding = 20; // Margen de seguridad
+            const winWidth = window.innerWidth;
+            const winHeight = window.innerHeight;
+            
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Calcular posiciones aleatorias dentro de los límites visibles
+            const randomX = Math.floor(Math.random() * (winWidth - btnWidth - padding * 2)) + padding;
+            const randomY = Math.floor(Math.random() * (winHeight - btnHeight - padding * 2)) + padding;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Burla: El botón SÍ crece
+            scaleYes += 0.4;
+            yesBtn.style.transform = `scale(${scaleYes})`;
+
+            // Cambiar GIF y texto
+            attempt++;
+            gifDisplay.src = gifs[attempt % gifs.
+
